@@ -9,6 +9,7 @@
 @source "../src";
 @import "tw-animate-css";
 
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -37,6 +38,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Italiana", serif;
+  --font-sans: "Inter", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -74,8 +77,13 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.35 0.17 310);
+  --foreground: oklch(0.99 0 0);
+  --grad-a: oklch(0.32 0.17 300);
+  --grad-b: oklch(0.52 0.25 322);
+  --brain: oklch(0.3 0.19 290);
+  --neon: oklch(0.68 0.3 330);
+  --module: oklch(0.45 0.25 295);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -154,3 +162,21 @@
     color: var(--color-foreground);
   }
 }
+
+.bg-celebrain { background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); font-family: var(--font-sans); }
+.bg-letters { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; font-size:9rem; line-height:1; letter-spacing:.3em; color: color-mix(in oklab, var(--foreground) 6%, transparent); white-space:nowrap; transition: opacity 1s ease; pointer-events:none; animation: fadeIn 2s ease both; }
+.brain { position:absolute; top:50%; left:50%; width:min(70vw,900px); z-index:1; pointer-events:none;
+  aspect-ratio: 1.25; background: var(--brain); mask-size: contain; mask-repeat: no-repeat; mask-position: center;
+  transition: transform 1.4s cubic-bezier(.65,0,.25,1), width 1.4s cubic-bezier(.65,0,.25,1), opacity 1.4s ease; }
+.brain-home { transform: translate(-50%,-50%); animation: brainIn 1.6s cubic-bezier(.16,1,.3,1) both, float 6s ease-in-out 1.6s infinite; opacity:.75; }
+.brain-modules, .brain-maintenance { transform: translate(-95%,-50%) scale(1.15); opacity:.35; }
+.brain-maintenance { transform: translate(-50%,-50%) scale(.8); opacity:.15; }
+.fade-up { animation: fadeUp .9s cubic-bezier(.16,1,.3,1) both; }
+.btn-start { border:2px solid var(--neon); color:var(--neon); background: color-mix(in oklab, var(--brain) 70%, transparent); border-radius:.6rem; padding:.2rem 1.5rem; font-size:2.5rem; font-weight:200; letter-spacing:.2em; transition: all .3s ease; }
+.btn-start:hover { background: var(--neon); color: var(--foreground); box-shadow: 0 0 30px var(--neon); transform: scale(1.05); }
+.btn-module { background: var(--module); border-radius:.4rem; padding:.2rem 1.2rem; font-size: clamp(2rem,5vw,3.5rem); font-weight:200; transition: all .3s ease; }
+.btn-module:hover { transform: translateX(8px) scale(1.03); box-shadow: 0 0 30px var(--module); }
+@keyframes brainIn { from { transform: translate(-200%,-50%) rotate(-12deg); opacity:0; } to { transform: translate(-50%,-50%); opacity:.75; } }
+@keyframes float { 0%,100% { transform: translate(-50%,-50%); } 50% { transform: translate(-50%,-53%); } }
+@keyframes fadeUp { from { opacity:0; transform: translateY(30px); filter: blur(8px); } to { opacity:1; transform:none; filter: blur(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
