@@ -69,8 +69,8 @@ function Index() {
         }}
       />
 
-      {screen !== "home" && (
-        <Reveal show={mounted} delay={0.8} className="absolute left-6 top-6 z-20">
+      {(
+        <Reveal show={mounted && screen !== "home"} delay={0.8} className="absolute left-6 top-6 z-20">
           <button onClick={() => setScreen("home")} className="rounded-md border border-foreground/40 px-4 py-1 text-lg font-light transition hover:bg-foreground/15">
             ← menu inicial
           </button>
