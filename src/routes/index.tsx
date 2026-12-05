@@ -26,7 +26,7 @@ function Index() {
         ))}
       </div>
 
-      <div aria-hidden className={`brain brain-${screen}`} style={{ maskImage: `url(${brain.url})` }} />
+      <img src={brain.url} alt="" aria-hidden className={`brain brain-${screen}`} />
 
       {screen === "home" && (
         <section className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-8 px-4">
@@ -37,6 +37,12 @@ function Index() {
             iniciar
           </button>
         </section>
+      )}
+
+      {screen !== "home" && (
+        <button onClick={() => setScreen("home")} className="fade-up absolute left-6 top-6 z-20 rounded-md border border-foreground/40 px-4 py-1 text-lg font-light transition hover:bg-foreground/15">
+          ← menu inicial
+        </button>
       )}
 
       {screen === "modules" && (
