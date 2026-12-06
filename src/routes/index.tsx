@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties } from "react";
 import { AxialQuiz } from "@/components/AxialQuiz";
 import { IdentifyStructures } from "@/components/IdentifyStructures";
+import { CisternsViewer } from "@/components/CisternsViewer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,7 +14,16 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Screen = "home" | "modules" | "humanChoice" | "quiz" | "identify" | "maintenance";
+type Screen =
+  | "home"
+  | "modules"
+  | "humanChoice"
+  | "quiz"
+  | "identify"
+  | "radioChoice"
+  | "radioTopics"
+  | "cisterns"
+  | "maintenance";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
@@ -136,13 +146,16 @@ function Index() {
     ? "translateX(-110%) scale(1) rotate(-10deg)"
     : screen === "home"
       ? "translateX(0%) scale(1) rotate(0deg)"
-      : screen === "modules" || screen === "humanChoice"
+      : screen === "modules" ||
+          screen === "humanChoice" ||
+          screen === "radioChoice" ||
+          screen === "radioTopics"
         ? "translateX(-38%) scale(1.08) rotate(0deg)"
         : "translateX(0%) scale(0.85) rotate(0deg)";
   const brainOpacity = !mounted
     ? 0
-    : screen === "quiz" || screen === "identify"
-      ? 0.1
+    : screen === "quiz" || screen === "identify" || screen === "cisterns"
+      ? 0.08
       : screen === "maintenance"
         ? 0.25
         : 0.3;
@@ -151,6 +164,9 @@ function Index() {
   const humanChoice = mounted && screen === "humanChoice";
   const quiz = mounted && screen === "quiz";
   const identify = mounted && screen === "identify";
+  const radioChoice = mounted && screen === "radioChoice";
+  const radioTopics = mounted && screen === "radioTopics";
+  const cisterns = mounted && screen === "cisterns";
   const maint = mounted && screen === "maintenance";
   const homeBaseDelay = hasNavigated ? 0.35 : 0.75;
   const showLetters = home || maint;
@@ -204,15 +220,15 @@ function Index() {
         }}
       />
 
-      <Reveal show={mounted && screen !== "home"} delay={0.35} className="absolute left-6 top-6 z-20">
-        <button onClick={() => goTo("home")} className="rounded-md border border-foreground/40 px-4 py-1 text-lg font-light transition hover:bg-foreground/15">
+      <Reveal show={mounted && screen !== "home"} delay={0.35} className="absolute left-4 top-4 z-20 sm:left-6 sm:top-6">
+        <button onClick={() => goTo("home")} className="rounded-md border border-foreground/40 px-3 py-1 text-sm font-light transition hover:bg-foreground/15 sm:px-4 sm:text-lg">
           ← menu inicial
         </button>
       </Reveal>
 
-      <section className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-4" style={{ pointerEvents: home ? "auto" : "none" }}>
+      <section className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 px-4 sm:gap-8" style={{ pointerEvents: home ? "auto" : "none" }}>
         <Reveal show={home} delay={homeBaseDelay}>
-          <h1 className="font-display text-6xl tracking-[0.3em] sm:text-8xl">CELEBRAIN</h1>
+          <h1 className="font-display text-5xl tracking-[0.2em] sm:text-7xl md:text-8xl md:tracking-[0.3em]">CELEBRAIN</h1>
         </Reveal>
         <Reveal show={home} delay={homeBaseDelay + 0.22}>
           <button onClick={() => goTo("modules")} className="btn-start">iniciar</button>
@@ -229,14 +245,7 @@ function Index() {
           </button>
         </Reveal>
         <Reveal show={modules} delay={0.6}>
-          <button
-            onClick={() => {
-              setSite("radiopaedia.org");
-              setReturnTo("modules");
-              goTo("maintenance");
-            }}
-            className="btn-module"
-          >
+          <button onClick={() => goTo("radioChoice")} className="btn-module">
             radiopaedia.org
           </button>
         </Reveal>
@@ -281,6 +290,64 @@ function Index() {
       <section className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto" style={{ pointerEvents: identify ? "auto" : "none" }}>
         <Reveal show={identify} delay={0.35} className="w-full">
           <IdentifyStructures onBack={() => goTo("humanChoice")} />
+        </Reveal>
+      </section>
+
+      <section className="absolute inset-0 z-10 flex flex-col items-end justify-center gap-6 pl-6 pr-[6vw] text-right sm:pr-[8vw]" style={{ pointerEvents: radioChoice ? "auto" : "none" }}>
+        <Reveal show={radioChoice} delay={0.35}>
+          <p className="text-sm font-light tracking-widest uppercase text-foreground/70">radiopaedia.org</p>
+          <h2 className="text-4xl font-bold sm:text-6xl">escolha o modo</h2>
+        </Reveal>
+        <Reveal show={radioChoice} delay={0.48}>
+          <button onClick={() => goTo("radioTopics")} className="btn-module">
+            identificação de estruturas
+          </button>
+        </Reveal>
+        <Reveal show={radioChoice} delay={0.65}>
+          <button
+            onClick={() => goTo("modules")}
+            className="rounded-md border border-foreground/40 px-4 py-1 text-base font-light transition hover:bg-foreground/15"
+          >
+            ← voltar aos módulos
+          </button>
+        </Reveal>
+      </section>
+
+      <section className="absolute inset-0 z-10 flex flex-col items-end justify-center gap-6 pl-6 pr-[6vw] text-right sm:pr-[8vw]" style={{ pointerEvents: radioTopics ? "auto" : "none" }}>
+        <Reveal show={radioTopics} delay={0.35}>
+          <p className="text-sm font-light tracking-widest uppercase text-foreground/70">identificação de estruturas</p>
+          <h2 className="text-4xl font-bold sm:text-6xl">selecione o tema</h2>
+        </Reveal>
+        <Reveal show={radioTopics} delay={0.48}>
+          <button
+            onClick={() => {
+              setSite("seios venosos");
+              setReturnTo("radioTopics");
+              goTo("maintenance");
+            }}
+            className="btn-module"
+          >
+            seios venosos
+          </button>
+        </Reveal>
+        <Reveal show={radioTopics} delay={0.6}>
+          <button onClick={() => goTo("cisterns")} className="btn-module">
+            cisternas subaracnoideas
+          </button>
+        </Reveal>
+        <Reveal show={radioTopics} delay={0.75}>
+          <button
+            onClick={() => goTo("radioChoice")}
+            className="rounded-md border border-foreground/40 px-4 py-1 text-base font-light transition hover:bg-foreground/15"
+          >
+            ← voltar
+          </button>
+        </Reveal>
+      </section>
+
+      <section className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto lg:items-center" style={{ pointerEvents: cisterns ? "auto" : "none" }}>
+        <Reveal show={cisterns} delay={0.35} className="w-full">
+          {cisterns && <CisternsViewer onBack={() => goTo("radioTopics")} />}
         </Reveal>
       </section>
 

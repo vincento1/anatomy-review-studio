@@ -3,10 +3,16 @@ import { AXIAL_QUESTIONS, type NeuroQuestion } from "@/data/questions";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 
-type CutType = "axial" | "occipital" | "coronal";
+type CutType = "axial" | "sagittal" | "all" | "occipital" | "coronal";
 
-function pickRandomQuestions(count: number): NeuroQuestion[] {
-  const pool = [...AXIAL_QUESTIONS];
+function getPoolForCut(cut: CutType): NeuroQuestion[] {
+  if (cut === "sagittal") return AXIAL_QUESTIONS.filter((q) => q.cut === "sagittal");
+  if (cut === "axial") return AXIAL_QUESTIONS.filter((q) => q.cut !== "sagittal");
+  return AXIAL_QUESTIONS;
+}
+
+function pickRandomQuestions(poolSource: NeuroQuestion[], count: number): NeuroQuestion[] {
+  const pool = [...poolSource];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     const tmp = pool[i];
@@ -21,8 +27,9 @@ function pickRandomQuestions(count: number): NeuroQuestion[] {
 
 export function AxialQuiz({ onBack }: { onBack: () => void }) {
   const [phase, setPhase] = useState<"setup" | "playing" | "finished">("setup");
+  const [selectedCut, setSelectedCut] = useState<CutType>("axial");
+  const cutPool = getPoolForCut(selectedCut);
   const [countInput, setCountInput] = useState("10");
-  const [selectedCut] = useState<CutType>("axial");
   const [questions, setQuestions] = useState<NeuroQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -31,7 +38,7 @@ export function AxialQuiz({ onBack }: { onBack: () => void }) {
   const [missedIds, setMissedIds] = useState<number[]>([]);
 
   const startWithQuestions = (pool: NeuroQuestion[], count?: number) => {
-    const chosen = count !== undefined ? pickRandomQuestions(count) : [...pool];
+    const chosen = count !== undefined ? pickRandomQuestions(pool, count) : [...pool];
     if (count === undefined) {
       for (let i = chosen.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -55,10 +62,10 @@ export function AxialQuiz({ onBack }: { onBack: () => void }) {
   const startQuiz = () => {
     const parsed = Number.parseInt(countInput, 10);
     const total = Number.isFinite(parsed)
-      ? Math.min(AXIAL_QUESTIONS.length, Math.max(1, parsed))
-      : 10;
+      ? Math.min(cutPool.length, Math.max(1, parsed))
+      : Math.min(10, cutPool.length);
     setCountInput(String(total));
-    startWithQuestions(AXIAL_QUESTIONS, total);
+    startWithQuestions(cutPool, total);
   };
 
   if (phase === "setup") {
@@ -78,12 +85,12 @@ export function AxialQuiz({ onBack }: { onBack: () => void }) {
         <div className="flex w-full flex-col items-center gap-7">
           <label className="flex flex-col items-center gap-2">
             <span className="text-sm font-light text-foreground/80">
-              quantidade de questões (1 a {AXIAL_QUESTIONS.length})
+              quantidade de questões (1 a {cutPool.length})
             </span>
             <input
               type="number"
               min={1}
-              max={AXIAL_QUESTIONS.length}
+              max={cutPool.length}
               value={countInput}
               onChange={(e) => setCountInput(e.target.value)}
               className="w-28 border-b border-foreground/45 bg-transparent pb-1 text-center text-3xl font-light text-foreground outline-none transition focus:border-[var(--neon)]"
@@ -92,10 +99,12 @@ export function AxialQuiz({ onBack }: { onBack: () => void }) {
 
           <div className="flex flex-col items-center gap-3">
             <span className="text-sm font-light text-foreground/80">tipo de corte</span>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
               {(
                 [
                   { id: "axial", label: "axial", available: true },
+                  { id: "sagittal", label: "sagital", available: true },
+                  { id: "all", label: "todos", available: true },
                   { id: "occipital", label: "occipital", available: false },
                   { id: "coronal", label: "coronal", available: false },
                 ] as const
@@ -106,10 +115,13 @@ export function AxialQuiz({ onBack }: { onBack: () => void }) {
                     key={cut.id}
                     type="button"
                     disabled={!cut.available}
-                    className={`rounded-full border px-5 py-1.5 text-sm font-light tracking-wider transition ${
+                    onClick={() => cut.available && setSelectedCut(cut.id)}
+                    className={`rounded-full border px-4 py-1.5 text-sm font-light tracking-wider transition ${
                       active
                         ? "border-[var(--neon)] text-white shadow-[0_0_18px_rgba(232,121,249,0.28)]"
-                        : "cursor-not-allowed border-foreground/15 text-foreground/40"
+                        : cut.available
+                          ? "border-foreground/25 text-foreground/70 hover:border-foreground/55 hover:text-white"
+                          : "cursor-not-allowed border-foreground/15 text-foreground/40"
                     }`}
                   >
                     {cut.label}
@@ -208,7 +220,7 @@ export function AxialQuiz({ onBack }: { onBack: () => void }) {
     <div
       key={`playing-${q.id}-${index}`}
       style={{ animation: "fadeUp 0.55s cubic-bezier(.16,1,.3,1) both" }}
-      className="mx-auto flex h-full w-full max-w-5xl flex-col justify-center gap-5 px-4 pb-6 pt-16 sm:px-8"
+      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center gap-5 px-4 pb-8 pt-16 sm:px-8 lg:h-screen lg:pb-6"
     >
       <div className="flex items-center justify-end gap-5 text-xs font-light tracking-wider text-foreground/75 sm:text-sm">
         <span>

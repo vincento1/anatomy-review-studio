@@ -5,6 +5,7 @@ export interface PointMarker {
 
 export interface NeuroQuestion {
   id: number;
+  cut?: "axial" | "sagittal";
   disorder: string;
   image: string;
   marker: PointMarker;
@@ -1102,5 +1103,473 @@ export const AXIAL_QUESTIONS: NeuroQuestion[] = [
     correctIndex: 3,
     explanation:
       "O giro do cíngulo (CG) integra o circuito de preocupação e falha em atenuar respostas límbicas de ameaça no TAG.",
+  },
+  {
+    id: 65,
+    cut: "sagittal",
+    disorder: "Transtorno de Ansiedade Generalizada",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 43.5, y: 51.0 },
+    prompt:
+      "Mulher de 28 anos procura atendimento após dois anos de apreensão difusa, sobressalto exagerado diante de ruídos cotidianos, tensão muscular persistente e interpretação de situações neutras como ameaça iminente. Na neuroimagem funcional, observa-se hiperreatividade sustentada na estrutura límbica temporal apontada:",
+    options: [
+      "Amígdala com hiperreatividade diante de ameaças",
+      "Amígdala com hipoatividade basal e apatia",
+      "Giro pós-central com perda da sensibilidade tátil",
+      "Cerebelo com déficit na coordenação de marcha",
+    ],
+    correctIndex: 0,
+    explanation:
+      "A amígdala (Amg) apresenta hiperatividade crônica no TAG, disparando respostas de alerta mesmo diante de estímulos ambíguos.",
+  },
+  {
+    id: 66,
+    cut: "sagittal",
+    disorder: "Transtorno de Personalidade Borderline",
+    image: "/cortesagitalimg/sagital2_drawn.png",
+    marker: { x: 46.5, y: 50.0 },
+    prompt:
+      "Jovem de 23 anos com histórico de instabilidade afetiva intensa, medo acentuado de abandono e crises súbitas de raiva ou desespero diante de pequenas frustrações interpessoais apresenta falha de freio pré-frontal sobre o núcleo límbico destacado. Qual alteração ocorre nessa estrutura?",
+    options: [
+      "Hipoatividade da amígdala frente a rejeições",
+      "Hiperreatividade da amígdala a estímulos sociais",
+      "Atrofia do giro pré-central com paresia distal",
+      "Dilatação do corno occipital por hipertensão",
+    ],
+    correctIndex: 1,
+    explanation:
+      "No TPB, a amígdala (Amg) mostra hiper-reatividade intensa a estímulos emocionais e sinais de rejeição.",
+  },
+  {
+    id: 67,
+    cut: "sagittal",
+    disorder: "Transtorno de Personalidade Antissocial",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 43.5, y: 51.0 },
+    prompt:
+      "Homem de 32 anos com traços psicopáticos marcados desde a adolescência exibe frieza afetiva, ausência de resposta autonômica ao perigo e dificuldade de reconhecer expressões faciais de medo em outras pessoas. Qual alteração funcional ocorre na estrutura límbica apontada?",
+    options: [
+      "Hiperatividade exagerada da amígdala ao medo",
+      "Hiperplasia do giro angular com déficit visual",
+      "Hipoatividade da amígdala no processamento do medo",
+      "Hipersensibilidade do giro pós-central ao tato",
+    ],
+    correctIndex: 2,
+    explanation:
+      "No TPAS com traços psicopáticos, observa-se hipoatividade da amígdala (Amg), reduzindo medo e empatia.",
+  },
+  {
+    id: 68,
+    cut: "sagittal",
+    disorder: "Transtorno de Conduta",
+    image: "/cortesagitalimg/sagital2_drawn.png",
+    marker: { x: 31.0, y: 42.5 },
+    prompt:
+      "Adolescente de 14 anos acumula suspensões escolares há dois anos por agressões físicas, furtos e violação persistente de normas, mantendo o comportamento mesmo após punições repetidas. Assinale a estrutura basal frontal apontada e sua alteração:",
+    options: [
+      "Giro fusiforme com déficit no reconhecimento facial",
+      "Giro supramarginal com hiperatividade fonológica",
+      "Cerebelo com perda do equilíbrio estático",
+      "Giros orbitofrontais com falha ao prever punições",
+    ],
+    correctIndex: 3,
+    explanation:
+      "Os giros orbitofrontais (OFG) apresentam hipofunção no Transtorno de Conduta, prejudicando a antecipação de punições.",
+  },
+  {
+    id: 69,
+    cut: "sagittal",
+    disorder: "Transtorno Obsessivo-Compulsivo",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 27.0, y: 43.0 },
+    prompt:
+      "Paciente de 26 anos passa três horas diárias conferindo trancas e aparelhos elétricos por medo obsessivo de causar um incêndio, mantendo o circuito fronto-estriatal hiperativo mesmo após concluir os rituais. Qual alteração ocorre na região frontal basal destacada?",
+    options: [
+      "Giros orbitofrontais com hiperatividade de alarme",
+      "Giros orbitofrontais com hipoatividade e apatia",
+      "Giro temporal inferior com perda da visão de cores",
+      "Corno occipital com obstrução liquórica crônica",
+    ],
+    correctIndex: 0,
+    explanation:
+      "No TOC, os giros orbitofrontais (OFG / COF) encontram-se hiperativos, sustentando a percepção persistente de ameaça.",
+  },
+  {
+    id: 70,
+    cut: "sagittal",
+    disorder: "Transtorno Depressivo Maior",
+    image: "/cortesagitalimg/sagital1_drawn.png",
+    marker: { x: 49.5, y: 22.0 },
+    prompt:
+      "Homem de 38 anos em episódio depressivo grave há cinco meses apresenta apatia profunda, lentificação para tomar decisões simples e perda da memória de trabalho no ambiente profissional. Na neuroimagem funcional, observa-se hipoatividade na região pré-frontal apontada:",
+    options: [
+      "Giro frontal médio com hiperatividade executiva",
+      "Giro frontal médio com hipoatividade cognitiva",
+      "Giro pós-central com perda de sensibilidade térmica",
+      "Cerebelo com hipermetria dos membros superiores",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O giro frontal médio / córtex pré-frontal dorsolateral (MFG) fica hipoativo na depressão maior, gerando déficits executivos.",
+  },
+  {
+    id: 71,
+    cut: "sagittal",
+    disorder: "Esquizofrenia",
+    image: "/cortesagitalimg/sagital1_human.png",
+    marker: { x: 46.0, y: 22.0 },
+    prompt:
+      "Paciente de 22 anos com predomínio de sintomas negativos há dois anos, incluindo alogia, abulia e embotamento afetivo acentuado, apresenta redução da densidade de espinhas dendríticas e hipofrontalidade na estrutura apontada:",
+    options: [
+      "Giro temporal inferior ligado à via visual",
+      "Giro pré-central ligado à força muscular",
+      "Giro frontal médio ligado ao controle executivo",
+      "Giro fusiforme ligado à leitura de palavras",
+    ],
+    correctIndex: 2,
+    explanation:
+      "A hipofrontalidade no giro frontal médio / CPF dorsolateral (MFG) associa-se aos sintomas negativos e cognitivos na esquizofrenia.",
+  },
+  {
+    id: 72,
+    cut: "sagittal",
+    disorder: "Esquizofrenia",
+    image: "/cortesagitalimg/sagital0_drawn.png",
+    marker: { x: 45.0, y: 40.0 },
+    prompt:
+      "Rapaz de 24 anos relata ouvir duas vozes comentando seus pensamentos em terceira pessoa há oito meses, acompanhadas de retração social e prejuízo funcional grave. Qual giro cortical auditivo associativo relacionado às alucinações verbais está apontado?",
+    options: [
+      "Giro pós-central da sensibilidade somática",
+      "Giro angular da integração visuoespacial",
+      "Giro frontal inferior da motricidade ocular",
+      "Giro temporal superior do processamento auditivo",
+    ],
+    correctIndex: 3,
+    explanation:
+      "Alterações no giro temporal superior (STG) têm forte correlação com alucinações auditivo-verbais na esquizofrenia.",
+  },
+  {
+    id: 73,
+    cut: "sagittal",
+    disorder: "Esquizofrenia",
+    image: "/cortesagitalimg/sagital0_human.png",
+    marker: { x: 60.0, y: 40.5 },
+    prompt:
+      "Paciente de 25 anos com esquizofrenia apresenta perda da assimetria anatômica fisiológica em uma região posterior do giro temporal superior envolvida na linguagem receptiva e na gênese de alucinações auditivas. Assinale a estrutura apontada:",
+    options: [
+      "Plano temporal posterior à área auditiva primária",
+      "Giro pré-central responsável pelo comando motor",
+      "Giro frontal inferior da parte orbital basal",
+      "Giro temporal inferior da via visual ventral",
+    ],
+    correctIndex: 0,
+    explanation:
+      "A redução ou inversão da assimetria do plano temporal (PTe) é achado clássico associado à linguagem e alucinações na esquizofrenia.",
+  },
+  {
+    id: 74,
+    cut: "sagittal",
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/cortesagitalimg/sagital1_human.png",
+    marker: { x: 49.0, y: 44.0 },
+    prompt:
+      "Paciente de 35 anos em abstinência de cocaína há dez dias relata sensação física sufocante no tórax e urgência visceral intensa de consumir a droga ao rever locais antigos de uso. Qual região cortical profunda processa os sinais corporais da fissura?",
+    options: [
+      "Giro occipital da visão de contraste",
+      "Ínsula por processamento interoceptivo da fissura",
+      "Ínsula por hipoatividade completa ao estresse",
+      "Lóbulo parietal superior do controle espacial",
+    ],
+    correctIndex: 1,
+    explanation:
+      "A ínsula (Ins) traduz alterações corporais internas em fissura (craving) diante de gatilhos no TUS.",
+  },
+  {
+    id: 75,
+    cut: "sagittal",
+    disorder: "Transtorno Explosivo Intermitente",
+    image: "/cortesagitalimg/sagital1_drawn.png",
+    marker: { x: 52.5, y: 43.0 },
+    prompt:
+      "Homem de 29 anos apresenta há quatro anos acessos súbitos e desproporcionais de fúria diante de contratempos mínimos, percebendo olhares neutros como hostis e sentindo calor corporal imediato antes da explosão. Qual estrutura apontada apresenta hiperreatividade interoceptiva?",
+    options: [
+      "Giro temporal inferior ligado à visão de formas",
+      "Giro pós-central ligado ao tato discriminativo",
+      "Ínsula ligada à raiva visceral e hostilidade",
+      "Cerebelo ligado ao equilíbrio postural axial",
+    ],
+    correctIndex: 2,
+    explanation:
+      "No TEI, a hiperatividade da ínsula (Ins) amplifica a percepção visceral de raiva e o viés de atribuição hostil.",
+  },
+  {
+    id: 76,
+    cut: "sagittal",
+    disorder: "Transtorno Depressivo Maior",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 48.5, y: 52.5 },
+    prompt:
+      "Mulher de 44 anos com quatro episódios depressivos nos últimos sete anos, associados a estresse crônico e hipercortisolemia, queixa-se de esquecimento recente e dificuldade para consolidar novas memórias. Observa-se redução volumétrica na estrutura apontada:",
+    options: [
+      "Giro pré-central com perda de força distal",
+      "Putâmen com hiperatividade motora rígida",
+      "Amígdala com bloqueio completo do medo",
+      "Hipocampo por neurotoxicidade do cortisol crônico",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O hipocampo (Hi) sofre atrofia dendrítica e inibição da neurogênese sob exposição crônica ao cortisol na depressão.",
+  },
+  {
+    id: 77,
+    cut: "sagittal",
+    disorder: "Transtorno de Personalidade Borderline",
+    image: "/cortesagitalimg/sagital2_drawn.png",
+    marker: { x: 51.0, y: 51.5 },
+    prompt:
+      "Paciente de 24 anos com histórico de trauma precoce na infância reage com pânico intenso a situações atuais seguras que remetem sutilmente ao passado, apresentando redução volumétrica na estrutura temporal medial apontada:",
+    options: [
+      "Hipocampo na contextualização de memórias",
+      "Giro frontal superior na fala articulada",
+      "Giro occipital na discriminação cromática",
+      "Globo pálido na execução de marcha rápida",
+    ],
+    correctIndex: 0,
+    explanation:
+      "No TPB, a redução do hipocampo (Hi) prejudica a contextualização de memórias traumáticas versus o presente.",
+  },
+  {
+    id: 78,
+    cut: "sagittal",
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 47.5, y: 39.5 },
+    prompt:
+      "Homem de 36 anos com uso crônico de estimulantes há nove anos relata que o consumo perdeu o caráter prazeroso inicial e passou a ocorrer como um hábito motor automático diante de gatilhos ambientais. Qual núcleo do estriado dorsal consolidou esse hábito?",
+    options: [
+      "Hipocampo por hiperatividade de memória recente",
+      "Putâmen por automatização do hábito aditivo",
+      "Giro pré-central por paralisia espástica",
+      "Córtex occipital por hiperfixação luminosa",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Na cronicidade do TUS, o controle migra para o estriado dorsal (putâmen, Pu), consolidando hábitos compulsivos rígidos.",
+  },
+  {
+    id: 79,
+    cut: "sagittal",
+    disorder: "Transtorno Bipolar",
+    image: "/cortesagitalimg/sagital2_drawn.png",
+    marker: { x: 59.5, y: 20.5 },
+    prompt:
+      "Paciente de 28 anos alterna fases de mania com redução do sono e impulsividade severa com episódios depressivos prolongados. Na mania, há falha do freio cortical descendente sobre o sistema límbico na região superior apontada:",
+    options: [
+      "Giro temporal superior da audição primária",
+      "Giro fusiforme do reconhecimento de rostos",
+      "Giro frontal superior com hipofunção modulatória",
+      "Corno occipital com dilatação compensatória",
+    ],
+    correctIndex: 2,
+    explanation:
+      "O giro frontal superior (SFG) perde capacidade modulatória top-down sobre impulsos e afetos na mania bipolar.",
+  },
+  {
+    id: 80,
+    cut: "sagittal",
+    disorder: "Transtorno Depressivo Maior",
+    image: "/cortesagitalimg/sagital0_drawn.png",
+    marker: { x: 73.5, y: 33.5 },
+    prompt:
+      "Paciente de 37 anos com depressão maior relata ruminação incessante sobre erros passados quando em repouso, com hiperconectividade da rede de modo padrão. Qual estrutura parietal posterior integrante dessa rede está apontada?",
+    options: [
+      "Giro pré-central da via piramidal motora",
+      "Giro pós-central da sensibilidade tátil",
+      "Giro frontal inferior da articulação verbal",
+      "Giro angular da rede de modo padrão",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O giro angular (AnG) integra a rede de modo padrão (DMN), associada à ruminação autorreferente na depressão.",
+  },
+  {
+    id: 81,
+    cut: "sagittal",
+    disorder: "Transtorno de Personalidade Borderline",
+    image: "/cortesagitalimg/sagital0_human.png",
+    marker: { x: 64.5, y: 21.0 },
+    prompt:
+      "Jovem de 25 anos com instabilidade interpessoal marcada interpreta olhares ou pausas em conversas como rejeição imediata e reage impulsivamente. Qual estrutura parietal inferior ligada à cognição social e atenção está apontada?",
+    options: [
+      "Giro supramarginal ligado à empatia e atenção",
+      "Giro temporal transverso da audição primária",
+      "Giro occipital ligado à visão periférica",
+      "Giro pré-central ligado à força de preensão",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O giro supramarginal (SMG) participa do redirecionamento atencional e da empatia cognitiva nas interações sociais.",
+  },
+  {
+    id: 82,
+    cut: "sagittal",
+    disorder: "Transtorno Obsessivo-Compulsivo",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 50.0, y: 43.0 },
+    prompt:
+      "Em paciente com TOC grave há oito anos, ocorre desequilíbrio entre as vias direta e indireta nos núcleos da base do circuito córtico-estriado-tálamo-cortical. Qual estrutura palidal subcortical de saída desse circuito está apontada?",
+    options: [
+      "Hipocampo com redução da neurogênese adulta",
+      "Globo pálido na modulação de saída ao tálamo",
+      "Amígdala com bloqueio completo de ansiedade",
+      "Giro fusiforme com déficit visual semântico",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O globo pálido (GP) regula a saída dos núcleos da base para o tálamo dentro do circuito CSTC acometido no TOC.",
+  },
+  {
+    id: 83,
+    cut: "sagittal",
+    disorder: "Transtorno de Personalidade Antissocial",
+    image: "/cortesagitalimg/sagital1_drawn.png",
+    marker: { x: 37.5, y: 44.0 },
+    prompt:
+      "Indivíduo de 34 anos com histórico desde a adolescência de fraudes, agressões impulsivas e incapacidade de ajustar sua conduta mesmo após prisões prévias apresenta déficit estrutural na base frontal apontada:",
+    options: [
+      "Giro pós-central da sensibilidade vibratória",
+      "Lóbulo parietal superior da orientação espacial",
+      "Giros orbitofrontais na avaliação de punições",
+      "Giro occipital da percepção de contraste",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Os giros orbitofrontais (OFG / COF) são essenciais para o aprendizado com punições e decisões morais, deficitários no TPAS.",
+  },
+  {
+    id: 84,
+    cut: "sagittal",
+    disorder: "Transtorno de Ansiedade Generalizada",
+    image: "/cortesagitalimg/sagital2_drawn.png",
+    marker: { x: 27.5, y: 26.5 },
+    prompt:
+      "Paciente de 35 anos refere preocupação excessiva há três anos com insônia e fadiga mental, não conseguindo desacelerar pensamentos catastróficos. Qual alteração pré-frontal ocorre na estrutura apontada dentro do circuito da preocupação?",
+    options: [
+      "Hiperatividade inibitória do giro frontal médio",
+      "Hiperplasia do giro pós-central contralateral",
+      "Bloqueio motor primário do giro pré-central",
+      "Falha modulatória do giro frontal médio",
+    ],
+    correctIndex: 3,
+    explanation:
+      "No TAG, o giro frontal médio / CPF dorsolateral (MFG) falha em exercer modulação inibitória eficaz sobre a amígdala.",
+  },
+  {
+    id: 85,
+    cut: "sagittal",
+    disorder: "Esquizofrenia",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 74.5, y: 45.5 },
+    prompt:
+      "Homem de 29 anos com esquizofrenia crônica há sete anos realiza ressonância magnética que demonstra redução difusa do parênquima cerebral acompanhada de dilatação das cavidades liquóricas posteriores apontadas:",
+    options: [
+      "Corno occipital do ventrículo lateral dilatado",
+      "Amígdala hiperplásica por excesso dopaminérgico",
+      "Giro pré-central hipertrofiado por rigidez",
+      "Globo pálido dilatado por acúmulo de líquor",
+    ],
+    correctIndex: 0,
+    explanation:
+      "A dilatação dos ventrículos laterais, incluindo o corno occipital (OLV), é achado estrutural frequente na esquizofrenia.",
+  },
+  {
+    id: 86,
+    cut: "sagittal",
+    disorder: "Transtorno Explosivo Intermitente",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 43.5, y: 51.0 },
+    prompt:
+      "Paciente de 30 anos relata episódios recorrentes de explosão agressiva verbal e física desproporcionais a provocações leves no trabalho, com arrependimento posterior. Qual núcleo límbico apontado apresenta hiperreatividade aguda durante esses episódios?",
+    options: [
+      "Hipocampo com hipoatividade de memória recente",
+      "Amígdala com hiperreatividade a ameaças leves",
+      "Giro pré-central com paralisia flácida aguda",
+      "Cerebelo com perda de coordenação motora fina",
+    ],
+    correctIndex: 1,
+    explanation:
+      "No TEI, a amígdala (Amg) exibe hiper-reatividade exagerada a frustrações ou provocações leves quando falha o freio frontal.",
+  },
+  {
+    id: 87,
+    cut: "sagittal",
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/cortesagitalimg/sagital1_drawn.png",
+    marker: { x: 37.5, y: 44.0 },
+    prompt:
+      "Paciente de 32 anos com dependência de álcool e cocaína há seis anos escolhe repetidamente o alívio imediato da substância apesar de perdas familiares graves, supervalorizando gatilhos ligados ao uso. Qual região frontal basal está alterada?",
+    options: [
+      "Giro pós-central da percepção dolorosa tátil",
+      "Giro temporal médio da leitura semântica",
+      "Giros orbitofrontais na valoração da droga",
+      "Lóbulo parietal superior da atenção espacial",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Os giros orbitofrontais (OFG / COF) atribuem saliência exagerada à droga e desvalorizam recompensas naturais no TUS.",
+  },
+  {
+    id: 88,
+    cut: "sagittal",
+    disorder: "Transtorno Bipolar",
+    image: "/cortesagitalimg/sagital2_drawn.png",
+    marker: { x: 51.0, y: 51.5 },
+    prompt:
+      "Paciente de 38 anos com múltiplos episódios maníacos e depressivos ao longo de doze anos apresenta queda de BDNF e redução de plasticidade sináptica proporcional ao número de crises na estrutura límbica apontada:",
+    options: [
+      "Giro frontal superior do planejamento motor",
+      "Giro pré-central da contração voluntária",
+      "Cerebelo da manutenção do equilíbrio axial",
+      "Hipocampo com queda de plasticidade e BDNF",
+    ],
+    correctIndex: 3,
+    explanation:
+      "No Transtorno Bipolar, o hipocampo (Hi) sofre redução de BDNF e plasticidade sináptica conforme a recorrência de episódios.",
+  },
+  {
+    id: 89,
+    cut: "sagittal",
+    disorder: "Transtorno Depressivo Maior",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 45.0, y: 58.5 },
+    prompt:
+      "Mulher de 46 anos com depressão recorrente e ruminação negativa apresenta dificuldade em recuperar memórias autobiográficas específicas, evocando apenas lembranças vagas e supergeneralizadas. Qual giro temporal medial adjacente ao hipocampo está marcado?",
+    options: [
+      "Giro para-hipocampal ligado ao contexto mnésico",
+      "Giro frontal inferior ligado à produção da fala",
+      "Giro pré-central ligado à força muscular distal",
+      "Corno occipital ligado à circulação liquórica",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O giro para-hipocampal (PHG) integra o circuito hipocampal de recuperação contextual de memórias afetado na depressão.",
+  },
+  {
+    id: 90,
+    cut: "sagittal",
+    disorder: "Transtorno de Conduta",
+    image: "/cortesagitalimg/sagital2_human.png",
+    marker: { x: 43.5, y: 51.0 },
+    prompt:
+      "Adolescente de 15 anos com traços de insensibilidade emocional e frieza afetiva agride colegas sem demonstrar culpa ou medo de punições. Qual alteração funcional é típica da estrutura límbica apontada nesses perfis com traços calosos?",
+    options: [
+      "Hiperatividade da amígdala ao sofrimento alheio",
+      "Hipoatividade da amígdala a sinais de medo",
+      "Hiperplasia do giro pós-central contralateral",
+      "Bloqueio motor do giro pré-central bilateral",
+    ],
+    correctIndex: 1,
+    explanation:
+      "No Transtorno de Conduta com traços callous-unemotional, observa-se hipoatividade da amígdala (Amg) diante de medo e sofrimento alheio.",
   },
 ];

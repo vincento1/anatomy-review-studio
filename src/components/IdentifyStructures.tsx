@@ -479,7 +479,7 @@ export function IdentifyStructures({ onBack }: { onBack: () => void }) {
     <div
       key="id-playing"
       style={{ animation: "fadeUp 0.55s cubic-bezier(.16,1,.3,1) both" }}
-      className="mx-auto flex h-screen w-full max-w-3xl flex-col items-center justify-center gap-2.5 px-4 pb-3 pt-10 text-center sm:px-8"
+      className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-2.5 px-4 pb-6 pt-16 text-center sm:px-8 lg:h-screen lg:pb-3 lg:pt-10"
     >
       <div className="flex w-full items-center justify-end gap-5 text-xs font-light tracking-wider text-foreground/75 sm:text-sm">
         <span>
