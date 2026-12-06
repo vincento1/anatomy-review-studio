@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
-import { AXIAL_STRUCTURES, type StructureItem } from "@/data/structures";
+import { AXIAL_STRUCTURES, type AxialSliceLevel, type StructureItem } from "@/data/structures";
 
 type VisualStyle = "human" | "drawn";
-type AxialLevel = 1 | "all" | 2;
+type AxialLevel = AxialSliceLevel | "all";
+
+const SLICE_BANDS: Array<{ level: AxialSliceLevel; top: string; label: string }> = [
+  { level: 0, top: "20%", label: "1" },
+  { level: 1, top: "34%", label: "2" },
+  { level: 2, top: "48%", label: "3" },
+  { level: 3, top: "62%", label: "4" },
+];
 
 function normalizeText(value: string): string {
   return value
@@ -64,15 +71,27 @@ const CANONICAL_HINTS: Array<{ concept: string; phrases: string[] }> = [
   { concept: "ins", phrases: ["ínsula", "córtex insular", "lobo da ínsula"] },
   { concept: "cpfdl", phrases: ["córtex pré-frontal dorsolateral", "córtex dorsolateral", "dorsolateral", "giro frontal médio"] },
   { concept: "sfg", phrases: ["giro frontal superior", "frontal superior"] },
+  { concept: "prg", phrases: ["giro pré-central", "pré-central"] },
+  { concept: "pog", phrases: ["giro pós-central", "pós-central"] },
+  { concept: "smg", phrases: ["giro supramarginal", "supramarginal"] },
+  { concept: "ang", phrases: ["giro angular", "angular"] },
+  { concept: "spl", phrases: ["lóbulo parietal superior", "parietal superior"] },
   { concept: "stg", phrases: ["giro temporal superior", "temporal superior"] },
+  { concept: "itg", phrases: ["giro temporal inferior", "temporal inferior"] },
   { concept: "gcc", phrases: ["joelho do corpo caloso", "corpo caloso"] },
   { concept: "flv", phrases: ["corno frontal do ventrículo lateral", "corno frontal", "corno anterior"] },
   { concept: "olv", phrases: ["corno occipital do ventrículo lateral", "corno occipital", "corno posterior"] },
   { concept: "vl", phrases: ["ventrículo lateral"] },
   { concept: "3v", phrases: ["terceiro ventrículo"] },
+  { concept: "aq", phrases: ["aqueduto cerebral", "aqueduto de sylvius", "aqueduto"] },
   { concept: "hi", phrases: ["hipocampo", "formação hipocampal"] },
-  { concept: "cof", phrases: ["córtex orbitofrontal", "orbitofrontal", "parte orbital"] },
+  { concept: "ent", phrases: ["córtex entorrinal", "entorrinal"] },
+  { concept: "cof", phrases: ["córtex orbitofrontal", "orbitofrontal", "giros orbitais", "parte orbital"] },
   { concept: "cpfvm", phrases: ["córtex pré-frontal ventromedial", "córtex ventromedial", "ventromedial"] },
+  { concept: "hy", phrases: ["hipotálamo"] },
+  { concept: "sn", phrases: ["substância negra"] },
+  { concept: "mb", phrases: ["corpos mamilares", "corpo mamilar"] },
+  { concept: "cp", phrases: ["pedúnculo cerebral"] },
   { concept: "pu", phrases: ["putâmen"] },
   { concept: "gp", phrases: ["globo pálido", "pálido"] },
   { concept: "phg", phrases: ["giro para-hipocampal", "para-hipocampal"] },
@@ -213,6 +232,15 @@ export function IdentifyStructures({ onBack }: { onBack: () => void }) {
     setHasMissedCurrent(false);
   };
 
+  const stepSlice = (dir: -1 | 1) => {
+    if (axialLevel === "all") {
+      selectLevel(dir === -1 ? 0 : 3);
+      return;
+    }
+    const next = Math.min(3, Math.max(0, axialLevel + dir)) as AxialSliceLevel;
+    selectLevel(next);
+  };
+
   if (phase === "setup") {
     return (
       <div
@@ -225,12 +253,13 @@ export function IdentifyStructures({ onBack }: { onBack: () => void }) {
         <div className="flex flex-col items-center gap-2">
           <button
             type="button"
-            onClick={() => selectLevel(1)}
-            aria-label="Selecionar corte axial superior"
+            onClick={() => stepSlice(-1)}
+            disabled={axialLevel === 0}
+            aria-label="Subir nível do corte axial"
             className={`p-1 transition ${
-              axialLevel === 1
-                ? "text-[var(--neon)]"
-                : "text-foreground/75 hover:scale-110 hover:text-[var(--neon)]"
+              axialLevel === 0
+                ? "text-foreground/20"
+                : "text-foreground/80 hover:scale-110 hover:text-[var(--neon)]"
             }`}
           >
             <ChevronUp className="h-6 w-6" />
@@ -242,61 +271,66 @@ export function IdentifyStructures({ onBack }: { onBack: () => void }) {
               alt="Nível do corte axial"
               className="h-full w-full object-contain opacity-45 brightness-150 saturate-50"
             />
-            <div
-              onClick={() => selectLevel(1)}
-              className={`absolute left-4 right-4 top-[33%] h-[15%] cursor-pointer transition-all duration-300 ${
-                axialLevel === 1 || axialLevel === "all"
-                  ? "border-y border-[var(--neon)] bg-[var(--neon)]/40 shadow-[0_0_16px_var(--neon)]"
-                  : "border-y border-foreground/15 bg-white/5 hover:bg-white/15"
-              }`}
-            />
-            <div
-              onClick={() => selectLevel(2)}
-              className={`absolute left-4 right-4 top-[50%] h-[15%] cursor-pointer transition-all duration-300 ${
-                axialLevel === 2 || axialLevel === "all"
-                  ? "border-y border-[var(--neon)] bg-[var(--neon)]/40 shadow-[0_0_16px_var(--neon)]"
-                  : "border-y border-foreground/15 bg-white/5 hover:bg-white/15"
-              }`}
-            />
+            {SLICE_BANDS.map((band) => {
+              const active = axialLevel === band.level || axialLevel === "all";
+              return (
+                <div
+                  key={band.level}
+                  onClick={() => selectLevel(band.level)}
+                  style={{ top: band.top }}
+                  className={`absolute left-4 right-4 h-[11%] cursor-pointer transition-all duration-300 ${
+                    active
+                      ? "border-y border-[var(--neon)] bg-[var(--neon)]/40 shadow-[0_0_14px_var(--neon)]"
+                      : "border-y border-foreground/15 bg-white/5 hover:bg-white/15"
+                  }`}
+                />
+              );
+            })}
           </div>
 
           <button
             type="button"
-            onClick={() => selectLevel(2)}
-            aria-label="Selecionar corte axial inferior"
+            onClick={() => stepSlice(1)}
+            disabled={axialLevel === 3}
+            aria-label="Descer nível do corte axial"
             className={`p-1 transition ${
-              axialLevel === 2
-                ? "text-[var(--neon)]"
-                : "text-foreground/75 hover:scale-110 hover:text-[var(--neon)]"
+              axialLevel === 3
+                ? "text-foreground/20"
+                : "text-foreground/80 hover:scale-110 hover:text-[var(--neon)]"
             }`}
           >
             <ChevronDown className="h-6 w-6" />
           </button>
 
-          <div className="flex items-center gap-2 pt-1">
-            {(
-              [
-                { id: 1, label: "superior" },
-                { id: 2, label: "inferior" },
-                { id: "all", label: "ambos" },
-              ] as const
-            ).map((opt) => {
-              const active = axialLevel === opt.id;
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            {SLICE_BANDS.map((band) => {
+              const active = axialLevel === band.level;
               return (
                 <button
-                  key={String(opt.id)}
+                  key={band.level}
                   type="button"
-                  onClick={() => selectLevel(opt.id)}
-                  className={`rounded-full border px-3.5 py-1 text-xs font-light tracking-wider transition ${
+                  onClick={() => selectLevel(band.level)}
+                  className={`rounded-full border px-3 py-1 text-xs font-light tracking-wider transition ${
                     active
                       ? "border-[var(--neon)] text-white shadow-[0_0_14px_rgba(232,121,249,0.28)]"
                       : "border-foreground/20 text-foreground/60 hover:text-foreground"
                   }`}
                 >
-                  {opt.label}
+                  {band.label}
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={() => selectLevel("all")}
+              className={`rounded-full border px-3.5 py-1 text-xs font-light tracking-wider transition ${
+                axialLevel === "all"
+                  ? "border-[var(--neon)] text-white shadow-[0_0_14px_rgba(232,121,249,0.28)]"
+                  : "border-foreground/20 text-foreground/60 hover:text-foreground"
+              }`}
+            >
+              todos
+            </button>
           </div>
         </div>
 
@@ -466,20 +500,17 @@ export function IdentifyStructures({ onBack }: { onBack: () => void }) {
             alt="Posição do corte axial"
             className="h-full w-full object-contain opacity-45 brightness-150 saturate-50"
           />
-          <div
-            className={`absolute left-1.5 right-1.5 top-[33%] h-[15%] transition-all duration-500 ${
-              current.level === 1
-                ? "border-y border-[var(--neon)] bg-[var(--neon)]/45 shadow-[0_0_10px_var(--neon)]"
-                : "border-y border-foreground/15 bg-white/5"
-            }`}
-          />
-          <div
-            className={`absolute left-1.5 right-1.5 top-[50%] h-[15%] transition-all duration-500 ${
-              current.level === 2
-                ? "border-y border-[var(--neon)] bg-[var(--neon)]/45 shadow-[0_0_10px_var(--neon)]"
-                : "border-y border-foreground/15 bg-white/5"
-            }`}
-          />
+          {SLICE_BANDS.map((band) => (
+            <div
+              key={band.level}
+              style={{ top: band.top }}
+              className={`absolute left-1.5 right-1.5 h-[11%] transition-all duration-500 ${
+                current.level === band.level
+                  ? "border-y border-[var(--neon)] bg-[var(--neon)]/45 shadow-[0_0_10px_var(--neon)]"
+                  : "border-y border-foreground/15 bg-white/5"
+              }`}
+            />
+          ))}
         </div>
       )}
 

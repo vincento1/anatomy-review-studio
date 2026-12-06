@@ -627,4 +627,480 @@ export const AXIAL_QUESTIONS: NeuroQuestion[] = [
     explanation:
       "A hipofrontalidade no córtex pré-frontal dorsolateral (MFG/CPFdl) reduz o controle inibitório no TUS, favorecendo a gratificação imediata.",
   },
+  {
+    id: 37,
+    disorder: "Esquizofrenia",
+    image: "/corteaxialimg/axial3_human.png",
+    marker: { x: 43.0, y: 48.0 },
+    prompt:
+      "Homem de 23 anos com diagnóstico de esquizofrenia há quatro anos apresenta alucinações auditivas e delírios persecutórios persistentes, atribuídos pela neurobiologia à hiperatividade dopaminérgica em projeções mesencefálicas para o estriado. Qual núcleo pigmentado mesencefálico está apontado?",
+    options: [
+      "Hipotálamo responsável pelo controle neuroendócrino",
+      "Substância negra produtora de projeções dopaminérgicas",
+      "Córtex entorrinal ligado à memória contextual",
+      "Corpo mamilar integrante do circuito de Papez",
+    ],
+    correctIndex: 1,
+    explanation:
+      "A substância negra (SN) no mesencéfalo é fonte central de dopamina para o estriado, envolvida na via dopaminérgica da esquizofrenia.",
+  },
+  {
+    id: 38,
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/corteaxialimg/axial3_drawn.png",
+    marker: { x: 45.0, y: 48.0 },
+    prompt:
+      "Paciente de 30 anos em uso diário de cocaína há cinco anos desenvolveu tolerância rápida e busca compulsiva pela droga associada à sensibilização dopaminérgica mesencefálica. Qual estrutura apontada origina projeções dopaminérgicas nigroestriatais envolvidas na consolidação de hábitos?",
+    options: [
+      "Substância negra por liberação dopaminérgica ao estriado",
+      "Aqueduto cerebral por drenagem liquórica mesencefálica",
+      "Giro temporal inferior por reconhecimento visual de faces",
+      "Giro orbital por inibição imediata da fissura",
+    ],
+    correctIndex: 0,
+    explanation:
+      "A substância negra (SN) projeta dopamina ao estriado dorsal, reforçando hábitos automatizados no TUS crônico.",
+  },
+  {
+    id: 39,
+    disorder: "Transtorno Depressivo Maior",
+    image: "/corteaxialimg/axial3_human.png",
+    marker: { x: 48.5, y: 41.5 },
+    prompt:
+      "Mulher de 41 anos com episódio depressivo grave há seis meses evolui com insônia terminal, perda de apetite de seis quilos, elevação sustentada do cortisol matinal e falha na supressão do eixo hipotálamo-hipófise-adrenal. Qual estrutura central desse eixo está apontada?",
+    options: [
+      "Pedúnculo cerebral condutor de fibras motoras",
+      "Substância negra produtora de dopamina estriatal",
+      "Hipotálamo coordenador do eixo neuroendócrino de estresse",
+      "Giro temporal inferior ligado à via visual ventral",
+    ],
+    correctIndex: 2,
+    explanation:
+      "O hipotálamo (Hy) inicia a cascata do eixo HPA (CRH-ACTH-cortisol), frequentemente hiperativado na depressão maior.",
+  },
+  {
+    id: 40,
+    disorder: "Transtorno Bipolar",
+    image: "/corteaxialimg/axial3_drawn.png",
+    marker: { x: 50.0, y: 41.5 },
+    prompt:
+      "Paciente de 29 anos com transtorno do humor apresenta desregulação severa do ciclo vigília-sono antes de cada virada maníaca, passando noites em claro sem fadiga e com aumento de energia autonômica. Qual estrutura diencefálica reguladora dos ritmos circadianos está destacada?",
+    options: [
+      "Giro angular ligado à rede de modo padrão",
+      "Córtex entorrinal ligado à entrada hipocampal",
+      "Corpo mamilar ligado ao equilíbrio postural",
+      "Hipotálamo regulador dos ritmos circadianos e sono",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O hipotálamo (Hy), incluindo o núcleo supraquiasmático, regula o ciclo vigília-sono alterado nas viradas do Transtorno Bipolar.",
+  },
+  {
+    id: 41,
+    disorder: "Esquizofrenia",
+    image: "/corteaxialimg/axial3_human.png",
+    marker: { x: 37.0, y: 55.5 },
+    prompt:
+      "Jovem de 22 anos no segundo surto psicótico apresenta prejuízo acentuado de memória episódica e desorganização na integração entre percepção atual e contexto armazenado. Estudos pós-morte e de neuroimagem mostram desarranjo citoarquitetônico na principal porta de entrada do hipocampo apontada:",
+    options: [
+      "Córtex entorrinal com falha de conexão ao hipocampo",
+      "Substância negra com hiperatividade motora piramidal",
+      "Giro pós-central com perda de sensibilidade térmica",
+      "Aqueduto cerebral com obstrução do fluxo frontal",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O córtex entorrinal (Ent) é a principal via de entrada para o hipocampo e apresenta alterações citoarquitetônicas na esquizofrenia.",
+  },
+  {
+    id: 42,
+    disorder: "Transtorno Depressivo Maior",
+    image: "/corteaxialimg/axial3_drawn.png",
+    marker: { x: 37.5, y: 55.5 },
+    prompt:
+      "Paciente de 47 anos com depressão crônica refratária e histórico de estresse prolongado refere dificuldade marcante para lembrar compromissos recentes e orientação espacial em trajetos novos. Qual estrutura temporal medial adjacente ao hipocampo está marcada?",
+    options: [
+      "Giro orbital ligado ao controle inibitório motor",
+      "Córtex entorrinal ligado ao circuito de memória",
+      "Pedúnculo cerebral ligado ao tônus extensor",
+      "Hipotálamo ligado à produção de melatonina pineal",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O córtex entorrinal (Ent) atua em conjunto com o hipocampo e giro para-hipocampal na consolidação de memórias afetadas na depressão.",
+  },
+  {
+    id: 43,
+    disorder: "Transtorno de Conduta",
+    image: "/corteaxialimg/axial3_human.png",
+    marker: { x: 34.0, y: 18.0 },
+    prompt:
+      "Adolescente de 15 anos acumula expulsões escolares há dois anos por brigas, furtos e destruição de bens, persistindo nas infrações mesmo diante de consequências severas. Na face ventral do lobo frontal, qual conjunto de giros hipofuncionantes na avaliação de punição está apontado?",
+    options: [
+      "Giro temporal inferior da via visual ventral",
+      "Giro pré-central da execução motora voluntária",
+      "Giros orbitais ligados à previsão de consequências",
+      "Giro supramarginal ligado ao processamento fonológico",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Os giros orbitais (OrG / córtex orbitofrontal) na base frontal processam risco e punição, sendo deficitários no Transtorno de Conduta.",
+  },
+  {
+    id: 44,
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/corteaxialimg/axial3_drawn.png",
+    marker: { x: 37.0, y: 16.5 },
+    prompt:
+      "Homem de 34 anos com dependência grave de álcool há oito anos continua bebendo apesar de cirrose inicial e perda do emprego, supervalorizando estímulos ligados à bebida em detrimento de recompensas naturais. Qual região ventral frontal hipervaloriza a substância?",
+    options: [
+      "Corpo mamilar com hiperativação de reflexos visuais",
+      "Córtex entorrinal com perda da fala expressiva",
+      "Lóbulo parietal superior com apraxia construtiva",
+      "Giros orbitais com atribuição distorcida de valor",
+    ],
+    correctIndex: 3,
+    explanation:
+      "Os giros orbitais (OrG / COF) atribuem valor saliente aos estímulos e se desregulam no TUS, priorizando a droga.",
+  },
+  {
+    id: 45,
+    disorder: "Esquizofrenia",
+    image: "/corteaxialimg/axial0_human.png",
+    marker: { x: 38.0, y: 46.5 },
+    prompt:
+      "Paciente de 26 anos com esquizofrenia de evolução crônica há sete anos e predomínio de sintomas negativos realiza ressonância magnética que evidencia perda difusa de parênquima e alargamento acentuado das cavidades liquóricas apontadas:",
+    options: [
+      "Ventrículos laterais com dilatação compensatória",
+      "Giro angular com hiperplasia cortical compensatória",
+      "Giro pré-central com redução da pressão arterial",
+      "Corpo caloso com hipertrofia das fibras comissurais",
+    ],
+    correctIndex: 0,
+    explanation:
+      "A dilatação dos ventrículos laterais (LV) por redução do parênquima cerebral é um dos achados estruturais mais consistentes da esquizofrenia.",
+  },
+  {
+    id: 46,
+    disorder: "Transtorno Depressivo Maior",
+    image: "/corteaxialimg/axial0_drawn.png",
+    marker: { x: 25.0, y: 74.0 },
+    prompt:
+      "Mulher de 35 anos com depressão maior relata ruminação mental incessante em repouso, revivendo falhas passadas de forma autorreferente sem conseguir engajar a atenção no ambiente externo. A estrutura parietal apontada integra a rede de modo padrão hiperconectada nesse quadro:",
+    options: [
+      "Giro pré-central da via motora descendente",
+      "Giro angular componente da rede de modo padrão",
+      "Ventrículo lateral responsável pela filtragem tátil",
+      "Giro pós-central da sensibilidade vibratória",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O giro angular (AnG) integra a rede de modo padrão (DMN), frequentemente hiperativa e ligada à ruminação na depressão.",
+  },
+  {
+    id: 47,
+    disorder: "Transtorno de Ansiedade Generalizada",
+    image: "/corteaxialimg/axial0_human.png",
+    marker: { x: 31.0, y: 17.5 },
+    prompt:
+      "Homem de 33 anos queixa-se há três anos de cansaço mental, dificuldade de concentração no trabalho e incapacidade de frear preocupações constantes sobre eventos improváveis. Qual região frontal superior destacada falha na regulação cognitiva descendente?",
+    options: [
+      "Giro pós-central com hipersensibilidade gustativa",
+      "Lóbulo parietal superior com déficit de marcha",
+      "Giro frontal médio com falha no controle executivo",
+      "Giro occipital com distorção de cores primárias",
+    ],
+    correctIndex: 2,
+    explanation:
+      "O giro frontal médio / córtex pré-frontal dorsolateral (MFG/CPFdl) apresenta falha de controle executivo sobre circuitos ansiosos no TAG.",
+  },
+  {
+    id: 48,
+    disorder: "Transtorno Obsessivo-Compulsivo",
+    image: "/corteaxialimg/axial0_drawn.png",
+    marker: { x: 46.0, y: 30.0 },
+    prompt:
+      "Paciente de 28 anos apresenta há quatro anos checagens repetitivas de e-mails e planilhas por medo intenso de cometer um erro grave, mantendo sensação subjetiva contínua de conflito. Qual estrutura medial apontada encontra-se hiperativa no monitoramento de erros?",
+    options: [
+      "Giro supramarginal com déficit na leitura silenciosa",
+      "Giro angular com perda de orientação espacial",
+      "Lóbulo parietal superior com apraxia ideomotora",
+      "Giro do cíngulo com hiperatividade de conflito",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O giro do cíngulo (CG) participa diretamente da detecção de erros e monitoramento de conflitos, hiperativo no TOC.",
+  },
+  {
+    id: 49,
+    disorder: "Transtorno de Personalidade Borderline",
+    image: "/corteaxialimg/axial0_human.png",
+    marker: { x: 19.0, y: 59.0 },
+    prompt:
+      "Paciente de 24 anos com instabilidade afetiva severa interpreta expressões faciais neutras de amigos como rejeição imediata e reage de forma impulsiva. Qual estrutura do lóbulo parietal inferior ligada à cognição social e atenção está apontada?",
+    options: [
+      "Giro supramarginal ligado à empatia e atenção",
+      "Ventrículo lateral ligado à secreção de serotonina",
+      "Giro pré-central ligado à força muscular distal",
+      "Giro occipital ligado à visão noturna periférica",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O giro supramarginal (SMG) participa da cognição social, empatia e redirecionamento atencional.",
+  },
+  {
+    id: 50,
+    disorder: "Transtorno Bipolar",
+    image: "/corteaxialimg/axial0_drawn.png",
+    marker: { x: 28.0, y: 16.5 },
+    prompt:
+      "Paciente de 31 anos em fase depressiva bipolar apresenta lentificação executiva severa, indecisão e apatia, contrastando com fases prévias de euforia agitada. Na neuroimagem funcional da depressão bipolar, qual alteração ocorre na região apontada?",
+    options: [
+      "Hiperatividade sustentada do giro frontal médio",
+      "Hipoatividade executiva do giro frontal médio",
+      "Hiperplasia do giro pós-central contralateral",
+      "Aumento metabólico do ventrículo lateral",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Na fase depressiva do Transtorno Bipolar, o giro frontal médio / CPF dorsolateral (MFG) exibe hipoatividade executiva.",
+  },
+  {
+    id: 51,
+    disorder: "Transtorno Explosivo Intermitente",
+    image: "/corteaxialimg/axial1_drawn.png",
+    marker: { x: 40.6, y: 38.5 },
+    prompt:
+      "Homem de 30 anos relata há cinco anos explosões súbitas de agressividade verbal e física diante de pequenas frustrações no trabalho, respondendo de maneira automatizada e impulsiva antes de conseguir pensar. Qual estrutura estriatal apontada participa da automatização de respostas impulsivas?",
+    options: [
+      "Giro angular ligado ao cálculo matemático",
+      "Esplênio caloso ligado à visão binocular",
+      "Cabeça do núcleo caudado ligada a impulsos motores",
+      "Giro pós-central ligado à discriminação tátil",
+    ],
+    correctIndex: 2,
+    explanation:
+      "A cabeça do núcleo caudado (HCd) integra os circuitos fronto-estriatais que modulam impulsos e hábitos comportamentais.",
+  },
+  {
+    id: 52,
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/corteaxialimg/axial2_drawn.png",
+    marker: { x: 62.5, y: 44.5 },
+    prompt:
+      "Mulher de 36 anos com dependência de nicotina e álcool há doze anos relata acender o cigarro automaticamente ao entrar no carro mesmo quando decidiu parar. Qual núcleo do estriado dorsal consolidou esse hábito motor rígido?",
+    options: [
+      "Tálamo por bloqueio completo da via auditiva",
+      "Hipocampo por hiperatividade de memória recente",
+      "Giro occipital por hiperfixação em cores vivas",
+      "Putâmen por automação de hábitos compulsivos",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O putâmen (Pu), no estriado dorsal, consolida comportamentos automáticos e rígidos no uso crônico de substâncias.",
+  },
+  {
+    id: 53,
+    disorder: "Transtorno de Ansiedade Generalizada",
+    image: "/corteaxialimg/axial3_human.png",
+    marker: { x: 48.5, y: 41.5 },
+    prompt:
+      "Paciente de 34 anos apresenta há três anos hipervigilância autonômica constante, taquicardia, sudorese fria e desconforto gastrointestinal diante de preocupações cotidianas. Qual estrutura apontada integra a resposta autonômica e neuroendócrina de alerta?",
+    options: [
+      "Hipotálamo por ativação autonômica e do eixo HPA",
+      "Córtex entorrinal por paralisia do nervo óptico",
+      "Giro temporal inferior por déficit auditivo bilateral",
+      "Pedúnculo cerebral por redução do reflexo patelar",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O hipotálamo (Hy) coordena respostas simpáticas e neuroendócrinas ao estresse e ansiedade crônica.",
+  },
+  {
+    id: 54,
+    disorder: "Transtorno de Personalidade Borderline",
+    image: "/corteaxialimg/axial2_drawn.png",
+    marker: { x: 61.5, y: 60.5 },
+    prompt:
+      "Paciente de 23 anos com histórico de trauma precoce e flashbacks emocionais intensos apresenta dificuldade de situar memórias aversivas no passado seguro. Qual região cortical medial adjacente ao hipocampo colabora na contextualização dessas memórias?",
+    options: [
+      "Giro pré-central com perda de força em membros",
+      "Giro para-hipocampal ligado ao contexto de memória",
+      "Giro frontal superior com hiperatividade motora",
+      "Verme do cerebelo com dismetria de marcha",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O giro para-hipocampal (PHG) trabalha diretamente com o hipocampo na codificação contextual de memórias.",
+  },
+  {
+    id: 55,
+    disorder: "Transtorno Obsessivo-Compulsivo",
+    image: "/corteaxialimg/axial2_human.png",
+    marker: { x: 42.5, y: 46.5 },
+    prompt:
+      "Em paciente com TOC refratário há oito anos, o circuito córtico-estriado-tálamo-cortical apresenta desbalanço entre a via direta excitatória e a via indireta inibitória nos núcleos da base. Qual estrutura palidal de saída desse circuito está apontada?",
+    options: [
+      "Hipocampo com redução da neurogênese adulta",
+      "Giro temporal superior com perda semântica",
+      "Globo pálido integrante da via subcortical de saída",
+      "Córtex orbitofrontal com atrofia pós-traumática",
+    ],
+    correctIndex: 2,
+    explanation:
+      "O globo pálido (GP) compõe os núcleos da base e atua na modulação da saída para o tálamo no circuito CSTC.",
+  },
+  {
+    id: 56,
+    disorder: "Esquizofrenia",
+    image: "/corteaxialimg/axial1_human.png",
+    marker: { x: 49.0, y: 34.5 },
+    prompt:
+      "Jovem de 24 anos com esquizofrenia apresenta déficit de conectividade inter-hemisférica pré-frontal evidenciado em estudos de tratografia por tensor de difusão, prejudicando a integração executiva bilateral. Qual estrutura comissural anterior está marcada?",
+    options: [
+      "Tálamo com redução da filtragem auditiva",
+      "Núcleo caudado com bloqueio dopaminérgico",
+      "Giro pós-central com perda de tato fino",
+      "Joelho do corpo caloso de conexão pré-frontal",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O joelho do corpo caloso (gcc) conecta os lobos frontais entre os hemisférios, com alteração de integridade na esquizofrenia.",
+  },
+  {
+    id: 57,
+    disorder: "Transtorno de Conduta",
+    image: "/corteaxialimg/axial1_drawn.png",
+    marker: { x: 39.8, y: 16.0 },
+    prompt:
+      "Adolescente de 15 anos com comportamento desafiador grave, agressões físicas planejadas e baixa tolerância à frustração apresenta prejuízo no planejamento e no controle inibitório de longo prazo. Assinale a estrutura frontal apontada:",
+    options: [
+      "Giro frontal superior ligado ao controle inibitório",
+      "Giro occipital ligado à percepção de contraste",
+      "Terceiro ventrículo ligado à drenagem occipital",
+      "Giro pós-central ligado ao reflexo cutâneo",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O giro frontal superior (SFG) participa do controle inibitório e planejamento executivo, reduzidos no Transtorno de Conduta.",
+  },
+  {
+    id: 58,
+    disorder: "Transtorno por Uso de Substâncias",
+    image: "/corteaxialimg/axial1_human.png",
+    marker: { x: 28.7, y: 47.2 },
+    prompt:
+      "Paciente de 35 anos em abstinência de tabaco e álcool há duas semanas relata sensação física sufocante no peito e ansiedade visceral intensa ao passar em frente a bares, precipitando fissura imediata. Qual região cortical processa os sinais corporais da fissura?",
+    options: [
+      "Giro pré-central com hipertonia de membros",
+      "Ínsula por processamento interoceptivo da fissura",
+      "Giro angular com perda de leitura espacial",
+      "Esplênio caloso com bloqueio visual occipital",
+    ],
+    correctIndex: 1,
+    explanation:
+      "A ínsula (Ins) traduz sinais corporais internos em urgência consciente (craving/fissura) diante de gatilhos no TUS.",
+  },
+  {
+    id: 59,
+    disorder: "Transtorno Bipolar",
+    image: "/corteaxialimg/axial2_human.png",
+    marker: { x: 43.0, y: 54.0 },
+    prompt:
+      "Paciente de 36 anos com transtorno bipolar tipo I apresenta oscilações graves de humor acompanhadas de alterações volumétricas em núcleos subcorticais de retransmissão límbica. Qual estrutura apontada atua nessa retransmissão córtico-subcortical?",
+    options: [
+      "Giro temporal inferior ligado à memória visual",
+      "Verme cerebelar ligado ao equilíbrio estático",
+      "Tálamo por retransmissão límbica e emocional",
+      "Corno occipital por produção de líquor",
+    ],
+    correctIndex: 2,
+    explanation:
+      "O tálamo (Th) participa da retransmissão límbica entre circuitos subcorticais e córtex pré-frontal no Transtorno Bipolar.",
+  },
+  {
+    id: 60,
+    disorder: "Transtorno Explosivo Intermitente",
+    image: "/corteaxialimg/axial2_drawn.png",
+    marker: { x: 48.0, y: 23.5 },
+    prompt:
+      "Paciente de 27 anos com episódios explosivos de raiva desproporcional apresenta falha em conter impulsos agressivos gerados na amígdala diante de provocações leves. Qual alteração ocorre na região medial apontada?",
+    options: [
+      "Hiperatividade do córtex pré-frontal ventromedial",
+      "Hiperplasia do giro pós-central contralateral",
+      "Bloqueio motor do pedúnculo cerebral",
+      "Hipofunção inibitória do córtex ventromedial",
+    ],
+    correctIndex: 3,
+    explanation:
+      "No TEI, a hipofunção do córtex pré-frontal ventromedial (CPFvm) impede a contenção top-down da amígdala.",
+  },
+  {
+    id: 61,
+    disorder: "Esquizofrenia",
+    image: "/corteaxialimg/axial1_drawn.png",
+    marker: { x: 42.2, y: 34.5 },
+    prompt:
+      "Homem de 29 anos com esquizofrenia paranoide há seis anos realiza exame de imagem que revela aumento do volume ventricular anterior adjacente ao núcleo caudado, refletindo perda de tecido periventricular. Qual espaço liquórico está apontado?",
+    options: [
+      "Corno frontal do ventrículo lateral",
+      "Aqueduto cerebral do mesencéfalo",
+      "Giro do cíngulo anterior medial",
+      "Corpo mamilar do hipotálamo",
+    ],
+    correctIndex: 0,
+    explanation:
+      "O corno frontal do ventrículo lateral (FLV) frequentemente aparece alargado na esquizofrenia devido à redução volumétrica adjacente.",
+  },
+  {
+    id: 62,
+    disorder: "Transtorno Depressivo Maior",
+    image: "/corteaxialimg/axial0_human.png",
+    marker: { x: 25.5, y: 45.0 },
+    prompt:
+      "Paciente de 52 anos com depressão melancólica grave apresenta retardo psicomotor acentuado, demorando segundos para iniciar movimentos simples e respondendo com latência longa. Qual giro cortical motor primário está apontado?",
+    options: [
+      "Giro pós-central da sensibilidade tátil",
+      "Giro pré-central do comando motor primário",
+      "Giro angular da integração semântica",
+      "Giro temporal superior da audição",
+    ],
+    correctIndex: 1,
+    explanation:
+      "O giro pré-central (PrG) corresponde ao córtex motor primário, cuja modulação reduzida acompanha a lentificação psicomotora.",
+  },
+  {
+    id: 63,
+    disorder: "Transtorno de Personalidade Antissocial",
+    image: "/corteaxialimg/axial3_human.png",
+    marker: { x: 34.0, y: 18.0 },
+    prompt:
+      "Indivíduo de 33 anos com histórico persistente de fraude, agressividade e desprezo pelas consequências legais de seus atos apresenta redução de volume na superfície basal do lobo frontal. Assinale a estrutura apontada:",
+    options: [
+      "Hipotálamo responsável pelo ritmo circadiano",
+      "Substância negra produtora de dopamina",
+      "Giros orbitais ligados à decisão moral e risco",
+      "Aqueduto cerebral de passagem liquórica",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Os giros orbitais / córtex orbitofrontal (OrG) são essenciais para aprendizado por punição e decisões morais, alterados no TPAS.",
+  },
+  {
+    id: 64,
+    disorder: "Transtorno de Ansiedade Generalizada",
+    image: "/corteaxialimg/axial0_drawn.png",
+    marker: { x: 46.0, y: 30.0 },
+    prompt:
+      "Paciente de 31 anos com ansiedade generalizada há quatro anos mantém hipervigilância constante e dificuldade para interromper pensamentos antecipatórios de perigo. Na face medial do hemisfério, qual estrutura desregulada na modulação emocional está apontada?",
+    options: [
+      "Giro pós-central da sensibilidade somática",
+      "Lóbulo parietal superior da atenção visual",
+      "Ventrículo lateral de circulação liquórica",
+      "Giro do cíngulo da regulação emocional",
+    ],
+    correctIndex: 3,
+    explanation:
+      "O giro do cíngulo (CG) integra o circuito de preocupação e falha em atenuar respostas límbicas de ameaça no TAG.",
+  },
 ];
