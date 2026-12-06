@@ -1,113 +1,295 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties } from "react";
-import brain from "@/assets/brain_original.png.asset.json";
+import { AxialQuiz } from "@/components/AxialQuiz";
+import { IdentifyStructures } from "@/components/IdentifyStructures";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Celebrain — revisão de anatomia" },
+      { title: "CeleBrain" },
       { name: "description", content: "Revise questões de neuroanatomia de forma rápida e visual." },
     ],
   }),
   component: Index,
 });
 
-type Screen = "home" | "modules" | "maintenance";
+type Screen = "home" | "modules" | "humanChoice" | "quiz" | "identify" | "maintenance";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
 
-function Reveal({ show, delay, children, className = "" }: { show: boolean; delay: number; children: React.ReactNode; className?: string }) {
+function Reveal({
+  show,
+  delay,
+  children,
+  className = "",
+}: {
+  show: boolean;
+  delay: number;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const duration = show ? 0.75 : 0.3;
+  const activeDelay = show ? delay : 0;
+  const timing = show ? EASE : "ease-out";
   const style: CSSProperties = {
     opacity: show ? 1 : 0,
-    transform: show ? "none" : "translateY(30px)",
-    filter: show ? "blur(0)" : "blur(8px)",
-    transition: `opacity .9s ${EASE} ${show ? delay : 0}s, transform .9s ${EASE} ${show ? delay : 0}s, filter .9s ${EASE} ${show ? delay : 0}s`,
+    transform: show ? "translateY(0)" : "translateY(20px)",
+    filter: show ? "blur(0px)" : "blur(6px)",
+    transition: `opacity ${duration}s ${timing} ${activeDelay}s, transform ${duration}s ${timing} ${activeDelay}s, filter ${duration}s ${timing} ${activeDelay}s`,
     pointerEvents: show ? "auto" : "none",
   };
-  return <div className={className} style={style}>{children}</div>;
+  return (
+    <div className={className} style={style} aria-hidden={!show}>
+      {children}
+    </div>
+  );
+}
+
+function buildBrainMasks(src: string): Promise<{ full: string; small: string } | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      if (!w || !h) {
+        resolve(null);
+        return;
+      }
+
+      const solidCanvas = document.createElement("canvas");
+      solidCanvas.width = w;
+      solidCanvas.height = h;
+      const ctx = solidCanvas.getContext("2d");
+      if (!ctx) {
+        resolve(null);
+        return;
+      }
+
+      // Dilate radially so internal sulci gaps become solid inside the mask silhouette.
+      ctx.drawImage(img, 0, 0);
+      for (const radius of [5, 10]) {
+        const steps = 12;
+        for (let i = 0; i < steps; i++) {
+          const angle = (i * Math.PI * 2) / steps;
+          ctx.drawImage(img, Math.cos(angle) * radius, Math.sin(angle) * radius);
+        }
+      }
+      ctx.globalCompositeOperation = "source-in";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      const full = solidCanvas.toDataURL("image/png");
+
+      const smallCanvas = document.createElement("canvas");
+      smallCanvas.width = w;
+      smallCanvas.height = h;
+      const sctx = smallCanvas.getContext("2d");
+      if (!sctx) {
+        resolve({ full, small: full });
+        return;
+      }
+      const scale = 0.85;
+      const offsetX = (w * (1 - scale)) / 2;
+      const offsetY = (h * (1 - scale)) / 2;
+      sctx.drawImage(solidCanvas, offsetX, offsetY, w * scale, h * scale);
+
+      resolve({ full, small: smallCanvas.toDataURL("image/png") });
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
 }
 
 function Index() {
   const [screen, setScreen] = useState<Screen>("home");
   const [mounted, setMounted] = useState(false);
+  const [hasNavigated, setHasNavigated] = useState(false);
   const [site, setSite] = useState("");
+  const [returnTo, setReturnTo] = useState<Screen>("modules");
+  const [brainMasks, setBrainMasks] = useState<{ full: string; small: string } | null>(null);
+  const [maskVariant, setMaskVariant] = useState<"full" | "small">("full");
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => setMounted(true)));
-    return () => cancelAnimationFrame(id);
+    let cancelled = false;
+    let innerId = 0;
+    const outerId = requestAnimationFrame(() => {
+      innerId = requestAnimationFrame(() => setMounted(true));
+    });
+    void buildBrainMasks("/brain.png").then((masks) => {
+      if (!cancelled && masks) setBrainMasks(masks);
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(outerId);
+      cancelAnimationFrame(innerId);
+    };
   }, []);
 
+  const goTo = (next: Screen) => {
+    setHasNavigated(true);
+    if (next === "home") setMaskVariant("full");
+    if (next === "maintenance") setMaskVariant("small");
+    setScreen(next);
+  };
+
   const brainTransform = !mounted
-    ? "translateX(-110%) rotate(-10deg)"
+    ? "translateX(-110%) scale(1) rotate(-10deg)"
     : screen === "home"
-      ? "none"
-      : screen === "modules"
-        ? "translateX(-38%) scale(1.08)"
-        : "scale(.85)";
-  const brainOpacity = !mounted ? 0 : screen === "maintenance" ? 0.3 : 1;
+      ? "translateX(0%) scale(1) rotate(0deg)"
+      : screen === "modules" || screen === "humanChoice"
+        ? "translateX(-38%) scale(1.08) rotate(0deg)"
+        : "translateX(0%) scale(0.85) rotate(0deg)";
+  const brainOpacity = !mounted
+    ? 0
+    : screen === "quiz" || screen === "identify"
+      ? 0.1
+      : screen === "maintenance"
+        ? 0.25
+        : 0.3;
   const home = mounted && screen === "home";
   const modules = mounted && screen === "modules";
+  const humanChoice = mounted && screen === "humanChoice";
+  const quiz = mounted && screen === "quiz";
+  const identify = mounted && screen === "identify";
   const maint = mounted && screen === "maintenance";
+  const homeBaseDelay = hasNavigated ? 0.35 : 0.75;
+  const showLetters = home || maint;
+  const activeMask = maskVariant === "small" ? brainMasks?.small : brainMasks?.full;
+
+  const maskStyle: CSSProperties = activeMask
+    ? {
+        WebkitMaskImage: `url(${activeMask}), linear-gradient(#fff, #fff)`,
+        WebkitMaskSize: "contain, 100% 100%",
+        WebkitMaskPosition: "center, center",
+        WebkitMaskRepeat: "no-repeat, no-repeat",
+        WebkitMaskComposite: "xor",
+        maskImage: `url(${activeMask}), linear-gradient(#fff, #fff)`,
+        maskSize: "contain, 100% 100%",
+        maskPosition: "center, center",
+        maskRepeat: "no-repeat, no-repeat",
+        maskComposite: "exclude",
+      }
+    : {
+        WebkitMaskImage: "none",
+        maskImage: "none",
+      };
 
   return (
     <main className="relative h-screen overflow-hidden bg-celebrain text-foreground">
-      <div className="bg-letters" style={{ opacity: home ? 1 : 0 }} aria-hidden>
-        {Array.from({ length: 6 }).map((_, i) => (
+      <div
+        className="bg-letters"
+        style={{
+          opacity: showLetters ? 1 : 0,
+          transition: showLetters ? "opacity 0.9s ease 0.35s" : "opacity 0.35s ease",
+          ...maskStyle,
+        }}
+        aria-hidden
+      >
+        {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="font-display">CELEBRAIN</div>
         ))}
       </div>
 
       <img
-        src={brain.url}
+        src="/brain.png"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full object-contain"
         style={{
           transform: brainTransform,
           opacity: brainOpacity,
-          transition: `transform 1.6s ${EASE}, opacity 1.2s ease`,
+          filter: "blur(0.4px) contrast(1.04)",
+          willChange: "transform, opacity",
+          transition: `transform 1.3s ${EASE}, opacity 0.9s ease`,
         }}
       />
 
-      {(
-        <Reveal show={mounted && screen !== "home"} delay={0.8} className="absolute left-6 top-6 z-20">
-          <button onClick={() => setScreen("home")} className="rounded-md border border-foreground/40 px-4 py-1 text-lg font-light transition hover:bg-foreground/15">
-            ← menu inicial
-          </button>
-        </Reveal>
-      )}
+      <Reveal show={mounted && screen !== "home"} delay={0.35} className="absolute left-6 top-6 z-20">
+        <button onClick={() => goTo("home")} className="rounded-md border border-foreground/40 px-4 py-1 text-lg font-light transition hover:bg-foreground/15">
+          ← menu inicial
+        </button>
+      </Reveal>
 
       <section className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-4" style={{ pointerEvents: home ? "auto" : "none" }}>
-        <Reveal show={home} delay={1.2}>
+        <Reveal show={home} delay={homeBaseDelay}>
           <h1 className="font-display text-6xl tracking-[0.3em] sm:text-8xl">CELEBRAIN</h1>
         </Reveal>
-        <Reveal show={home} delay={1.6}>
-          <button onClick={() => setScreen("modules")} className="btn-start">iniciar</button>
+        <Reveal show={home} delay={homeBaseDelay + 0.22}>
+          <button onClick={() => goTo("modules")} className="btn-start">iniciar</button>
         </Reveal>
       </section>
 
-      <section className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 px-6 text-center sm:items-end sm:pr-[8vw]" style={{ pointerEvents: modules ? "auto" : "none" }}>
-        <Reveal show={modules} delay={0.7}>
+      <section className="absolute inset-0 z-10 flex flex-col items-end justify-center gap-6 pl-6 pr-[6vw] text-right sm:pr-[8vw]" style={{ pointerEvents: modules ? "auto" : "none" }}>
+        <Reveal show={modules} delay={0.35}>
           <h2 className="text-4xl font-bold sm:text-6xl">selecione o módulo</h2>
         </Reveal>
-        {["thehumanbrain.com", "radiopaedia.org"].map((s, i) => (
-          <Reveal key={s} show={modules} delay={0.95 + i * 0.2}>
-            <button onClick={() => { setSite(s); setScreen("maintenance"); }} className="btn-module">{s}</button>
-          </Reveal>
-        ))}
-        <Reveal show={modules} delay={1.4}>
+        <Reveal show={modules} delay={0.48}>
+          <button onClick={() => goTo("humanChoice")} className="btn-module">
+            thehumanbrain.com
+          </button>
+        </Reveal>
+        <Reveal show={modules} delay={0.6}>
+          <button
+            onClick={() => {
+              setSite("radiopaedia.org");
+              setReturnTo("modules");
+              goTo("maintenance");
+            }}
+            className="btn-module"
+          >
+            radiopaedia.org
+          </button>
+        </Reveal>
+        <Reveal show={modules} delay={0.75}>
           <p className="max-w-lg text-lg font-light text-foreground/85">
             o site thehumanbrain é focado na anatomia desenhada, enquanto o radiopaedia busca exames de imagem
           </p>
         </Reveal>
       </section>
 
+      <section className="absolute inset-0 z-10 flex flex-col items-end justify-center gap-6 pl-6 pr-[6vw] text-right sm:pr-[8vw]" style={{ pointerEvents: humanChoice ? "auto" : "none" }}>
+        <Reveal show={humanChoice} delay={0.35}>
+          <p className="text-sm font-light tracking-widest uppercase text-foreground/70">thehumanbrain.com</p>
+          <h2 className="text-4xl font-bold sm:text-6xl">escolha o modo</h2>
+        </Reveal>
+        <Reveal show={humanChoice} delay={0.48}>
+          <button onClick={() => goTo("quiz")} className="btn-module">
+            fazer questões
+          </button>
+        </Reveal>
+        <Reveal show={humanChoice} delay={0.6}>
+          <button onClick={() => goTo("identify")} className="btn-module">
+            identificar estruturas
+          </button>
+        </Reveal>
+        <Reveal show={humanChoice} delay={0.75}>
+          <button
+            onClick={() => goTo("modules")}
+            className="rounded-md border border-foreground/40 px-4 py-1 text-base font-light transition hover:bg-foreground/15"
+          >
+            ← voltar aos módulos
+          </button>
+        </Reveal>
+      </section>
+
+      <section className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto" style={{ pointerEvents: quiz ? "auto" : "none" }}>
+        <Reveal show={quiz} delay={0.35} className="w-full">
+          <AxialQuiz onBack={() => goTo("humanChoice")} />
+        </Reveal>
+      </section>
+
+      <section className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto" style={{ pointerEvents: identify ? "auto" : "none" }}>
+        <Reveal show={identify} delay={0.35} className="w-full">
+          <IdentifyStructures onBack={() => goTo("humanChoice")} />
+        </Reveal>
+      </section>
+
       <section className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 px-6 text-center" style={{ pointerEvents: maint ? "auto" : "none" }}>
         <Reveal show={maint} delay={0.3}><p className="text-lg font-light text-foreground/80">{site}</p></Reveal>
-        <Reveal show={maint} delay={0.45}><h2 className="text-4xl font-bold sm:text-6xl">em manutenção</h2></Reveal>
-        <Reveal show={maint} delay={0.6}><p className="text-lg font-light text-foreground/80">as questões chegam em breve</p></Reveal>
-        <Reveal show={maint} delay={0.75}>
-          <button onClick={() => setScreen("modules")} className="btn-start">voltar</button>
+        <Reveal show={maint} delay={0.4}><h2 className="text-4xl font-bold sm:text-6xl">em manutenção</h2></Reveal>
+        <Reveal show={maint} delay={0.5}><p className="text-lg font-light text-foreground/80">as questões chegam em breve</p></Reveal>
+        <Reveal show={maint} delay={0.62}>
+          <button onClick={() => goTo(returnTo)} className="btn-start">voltar</button>
         </Reveal>
       </section>
     </main>

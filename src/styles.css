@@ -164,10 +164,11 @@
 }
 
 .bg-celebrain { background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); font-family: var(--font-sans); }
-.bg-letters { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; font-size:9rem; line-height:1; letter-spacing:.3em; color: color-mix(in oklab, var(--foreground) 6%, transparent); white-space:nowrap; transition: opacity 1.2s ease; pointer-events:none; }
+.bg-letters { position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; padding-left:.28em; font-size: clamp(3.8rem, min(11.5vw, 15.5vh), 12rem); line-height:1; letter-spacing:.28em; color: color-mix(in oklab, var(--foreground) 6%, transparent); white-space:nowrap; pointer-events:none; }
 .btn-start { border:2px solid var(--neon); color:var(--neon); background: color-mix(in oklab, var(--brain) 70%, transparent); border-radius:.6rem; padding:.2rem 1.5rem; font-size:2.5rem; font-weight:200; letter-spacing:.2em; transition: all .3s ease; }
 .btn-start:hover { background: var(--neon); color: var(--foreground); box-shadow: 0 0 30px var(--neon); transform: scale(1.05); }
 .btn-module { background: var(--module); border-radius:.4rem; padding:.2rem 1.2rem; font-size: clamp(2rem,5vw,3.5rem); font-weight:200; transition: all .3s ease; }
-.btn-module:hover { transform: translateX(8px) scale(1.03); box-shadow: 0 0 30px var(--module); }
+.btn-module:hover { transform: translateX(-6px) scale(1.03); box-shadow: 0 0 30px var(--module); }
 @keyframes fadeUp { from { opacity:0; transform: translateY(30px); filter: blur(8px); } to { opacity:1; transform:none; filter: blur(0); } }
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
