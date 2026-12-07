@@ -3,6 +3,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { AxialQuiz } from "@/components/AxialQuiz";
 import { IdentifyStructures } from "@/components/IdentifyStructures";
 import { CisternsViewer } from "@/components/CisternsViewer";
+import { VenousSinusesViewer } from "@/components/VenousSinusesViewer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +24,7 @@ type Screen =
   | "radioChoice"
   | "radioTopics"
   | "cisterns"
+  | "venousSinuses"
   | "maintenance";
 
 const EASE = "cubic-bezier(.16,1,.3,1)";
@@ -154,7 +156,7 @@ function Index() {
         : "translateX(0%) scale(0.85) rotate(0deg)";
   const brainOpacity = !mounted
     ? 0
-    : screen === "quiz" || screen === "identify" || screen === "cisterns"
+    : screen === "quiz" || screen === "identify" || screen === "cisterns" || screen === "venousSinuses"
       ? 0.08
       : screen === "maintenance"
         ? 0.25
@@ -167,6 +169,7 @@ function Index() {
   const radioChoice = mounted && screen === "radioChoice";
   const radioTopics = mounted && screen === "radioTopics";
   const cisterns = mounted && screen === "cisterns";
+  const venousSinuses = mounted && screen === "venousSinuses";
   const maint = mounted && screen === "maintenance";
   const homeBaseDelay = hasNavigated ? 0.35 : 0.75;
   const showLetters = home || maint;
@@ -320,11 +323,7 @@ function Index() {
         </Reveal>
         <Reveal show={radioTopics} delay={0.48}>
           <button
-            onClick={() => {
-              setSite("seios venosos");
-              setReturnTo("radioTopics");
-              goTo("maintenance");
-            }}
+            onClick={() => goTo("venousSinuses")}
             className="btn-module"
           >
             seios venosos
@@ -348,6 +347,12 @@ function Index() {
       <section className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto lg:items-center" style={{ pointerEvents: cisterns ? "auto" : "none" }}>
         <Reveal show={cisterns} delay={0.35} className="w-full">
           {cisterns && <CisternsViewer onBack={() => goTo("radioTopics")} />}
+        </Reveal>
+      </section>
+
+      <section className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto lg:items-center" style={{ pointerEvents: venousSinuses ? "auto" : "none" }}>
+        <Reveal show={venousSinuses} delay={0.35} className="w-full">
+          {venousSinuses && <VenousSinusesViewer onBack={() => goTo("radioTopics")} />}
         </Reveal>
       </section>
 
